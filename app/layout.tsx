@@ -4,30 +4,33 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Financial Consulting & Wealth Management Services Delhi NCR | Greatlark',
+  metadataBase: new URL('https://www.greatlark.com'),
+  title: 'Greatlark Finserve — Capital Markets & Wealth Management | Delhi NCR',
   description:
-    'Discover innovative financial solutions at Greatlark. Expertise in real estate investments, portfolio management, and estate planning for high-net-worth families.',
-  keywords: 'wealth management, financial advisory, private wealth, estate planning, Delhi NCR, portfolio management, Greatlark',
+    'Greatlark Finserve connects investors with Capital Markets and Wealth Management — offering Equity & Stock Trading, Demat Services, Algo Trading, Investor Education, Fixed Income, PMS, AIF, and tailored Investment Solutions across Delhi NCR.',
+  keywords:
+    'Greatlark Finserve, Capital Markets, Wealth Management, Equity Stock Trading, Demat Services, Algo Trading, Investor Education, Fixed Income Investments, PMS, AIF, Investment Solutions, Delhi NCR',
   openGraph: {
-    title: 'Greatlark — Premium Wealth Management & Financial Advisory',
+    title: 'Greatlark Finserve — Capital Markets & Wealth Management Advisory',
     description:
-      'Expertise in real estate investments, portfolio management, and estate planning for high-net-worth families across Delhi NCR.',
+      'Beyond Investing. Towards Wealth Creation. Explore Equity & Stock Trading, Demat Services, Algo Trading, Fixed Income Investments, PMS, AIF, and bespoke Investment Solutions with Greatlark Finserve.',
     url: 'https://www.greatlark.com',
     siteName: 'Greatlark',
     type: 'website',
     images: [
       {
-        url: 'https://cdn.prod.website-files.com/64bfb177368e3149d602e512/64bfb7345ffb564b68d5370e_logo.svg',
-        width: 1200,
-        height: 630,
-        alt: 'Greatlark Wealth Management',
+        url: '/images/logo.png',
+        width: 429,
+        height: 117,
+        alt: 'Greatlark Finserve LLP',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Greatlark — Premium Wealth Management',
-    description: 'Expertise in portfolio management and estate planning for high-net-worth families.',
+    title: 'Greatlark Finserve — Capital Markets & Wealth Management',
+    description:
+      'Explore Equity & Stock Trading, Demat Services, Algo Trading, Investor Education, Fixed Income, PMS, AIF, and Investment Solutions at Greatlark Finserve.',
   },
   robots: {
     index: true,

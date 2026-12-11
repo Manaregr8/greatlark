@@ -5,7 +5,8 @@ import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Contact | Greatlark',
-  description: 'Connect with our wealth advisors to curate bespoke wealth strategies.',
+  description:
+    'Connect with Greatlark Finserve advisors across Capital Markets, Equity & Stock Trading, Demat Services, Fixed Income, PMS, AIF, and tailored Investment Solutions.',
 };
 
 export default function ContactPage() {

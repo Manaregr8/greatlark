@@ -1,7 +1,7 @@
 {
   "name": "greatlark",
   "version": "1.0.0",
-  "description": "Greatlark — Premium Wealth Management & Financial Advisory",
+  "description": "Greatlark Finserve — Capital Markets & Wealth Management Advisory",
   "private": true,
   "scripts": {
     "dev": "next dev",

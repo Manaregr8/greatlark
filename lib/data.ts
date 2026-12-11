@@ -8,7 +8,7 @@ export const siteConfig = {
   name: 'Greatlark',
   tagline: 'Wealth Deserves a Considered Approach',
   description:
-    'Greatlark is a premium wealth management and financial advisory firm serving high-net-worth families across Delhi NCR. We provide personalised strategies to protect, diversify, and grow your wealth — for the long term.',
+    'Greatlark Finserve connects investors across Delhi NCR with Capital Markets and Wealth Management — spanning Equity & Stock Trading, Demat Services, Algo Trading, Investor Education, Fixed Income, PMS, AIF, and bespoke Investment Solutions.',
   url: 'https://www.greatlark.com',
   portfolioUrl: 'https://portfolio.greatlark.com/client-login',
   consultationUrl: '/contact',
