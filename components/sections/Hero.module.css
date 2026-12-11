@@ -209,9 +209,8 @@
 
 .trustInner {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   padding-block: 1.25rem;
-  divide-x: 1px solid rgba(245, 240, 232, 0.1);
 }
 
 .trustItem {
@@ -307,12 +306,8 @@
   }
 
   .trustInner {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.75rem 0;
-  }
-
-  .trustItem:nth-child(2) {
-    border-right: none;
   }
 }
 
@@ -324,6 +319,6 @@
   }
 
   .trustInner {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }

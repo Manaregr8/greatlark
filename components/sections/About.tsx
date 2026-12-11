@@ -1,11 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { services } from '@/lib/data';
 import { Reveal } from '@/components/ui/Reveal';
+import { AboutVideo } from '@/components/sections/AboutVideo';
 import styles from './About.module.css';
-
-// Show first 6 services in the about section preview
-const previewServices = services.slice(0, 6);
 
 export function About() {
   return (
@@ -42,25 +38,12 @@ export function About() {
             </p>
           </Reveal>
 
-          {/* Services Grid */}
-          <Reveal variant="up" delay={300}>
-            <div className={styles.servicesGrid}>
-              {previewServices.map((service) => (
-                <div key={service.id} className={styles.serviceItem}>
-                  <span className={styles.serviceNum}>{service.number}</span>
-                  <span className={styles.serviceName}>{service.title}</span>
-                  <span className={styles.serviceArrow} aria-hidden="true">→</span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
           {/* Bottom Bar */}
-          <Reveal variant="fade" delay={400}>
+          <Reveal variant="fade" delay={300}>
             <div className={styles.bottomBar}>
               <p className={styles.bottomLeft}>Wealth for a brighter tomorrow</p>
-              <Link href="/#approach" className={styles.bottomRight}>
-                Our Journey
+              <Link href="/#services" className={styles.bottomRight}>
+                Our Services
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -73,15 +56,10 @@ export function About() {
         <Reveal variant="right" delay={150} className={styles.imageCol}>
           <div className={styles.imageWrapper}>
 
-            {/* Main Photo */}
+            {/* Main Video (Poster Thumbnail First -> Loops After Page Load) */}
             <div className={styles.mainPhoto}>
-              <Image
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=900&h=1100"
-                alt="Greatlark wealth management office"
-                fill
-                className={styles.photo}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
+              <AboutVideo />
+              <div className={styles.mediaScrim} aria-hidden="true" />
 
               {/* Values overlay — top-left of photo */}
               <div className={styles.valuesOverlay} aria-hidden="true">

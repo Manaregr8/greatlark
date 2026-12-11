@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { siteConfig } from '@/lib/data';
 import styles from './Navbar.module.css';
 
@@ -45,9 +46,15 @@ export function Navbar() {
         <div className={`container ${styles.inner}`}>
 
           {/* Logo */}
-          <Link href="/" className={styles.logo} aria-label="Greatlark — Home">
-            <span className={styles.logoMain}>Greatlark</span>
-            <span className={styles.logoSub}>Finserve LLP</span>
+          <Link href="/" className={styles.logo} aria-label="Greatlark Finserve LLP — Home">
+            <Image
+              src="/images/logo.png"
+              alt="Greatlark Finserve LLP"
+              width={429}
+              height={117}
+              priority
+              className={styles.logoImage}
+            />
           </Link>
 
           {/* Desktop Links */}

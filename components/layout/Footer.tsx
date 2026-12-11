@@ -64,8 +64,13 @@ export function Footer() {
           <Reveal variant="up" delay={100} className={styles.brandReveal}>
             <div className={styles.brandCol}>
               <Link href="/" className={styles.logoGroup} aria-label="Greatlark Finserve LLP">
-                <span className={styles.logoMain}>Greatlark</span>
-                <span className={styles.logoSub}>FINSERVE LLP</span>
+                <Image
+                  src="/images/logo.png"
+                  alt="Greatlark Finserve LLP"
+                  width={429}
+                  height={117}
+                  className={styles.logoImage}
+                />
               </Link>
             </div>
           </Reveal>

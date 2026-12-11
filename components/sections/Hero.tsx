@@ -8,7 +8,6 @@ import styles from './Hero.module.css';
 const trustItems = [
   { label: '150+', desc: 'Active Clients' },
   { label: '20+', desc: 'Financial Partners' },
-  { label: '₹150Cr+', desc: 'AUM' },
   { label: '05', desc: 'Awards Won' },
 ];
 

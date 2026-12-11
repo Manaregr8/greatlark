@@ -16,11 +16,13 @@ export default function Home() {
       <Hero />
       <About />
       <StatsStrip />
-      <ValueProps />
       <Services />
+      <Approach />
+      <ValueProps />
+
       <Results />
       <Calculators />
-      <Approach />
+
       <Partners />
       <Testimonials />
       <Insights />

@@ -1,54 +1,50 @@
-/* ── Container ───────────────────────────────────────────── */
+/* ============================================================
+   GREATLARK Finserve — Two-Segment Services Section
+   Services always visible; segment & row hover choreography preserved
+   ============================================================ */
+
 .services {
   background-color: var(--color-warm-white);
-  /* Light cream/ivory background */
-  padding-block: clamp(30px, 5vw, 4rem);
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  overflow-x: clip;
 }
 
 /* ── Header ──────────────────────────────────────────────── */
 .header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-6);
-  align-items: start;
-  margin-bottom: var(--space-8);
-}
-
-.headerLeft {
-  display: flex;
-  flex-direction: column;
+  max-width: 780px;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
 .eyebrowWrap {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-mist);
+  color: var(--color-forest);
   font-weight: 600;
 }
 
 .eyebrowLine {
   width: 3.5rem;
   height: 1px;
-  background-color: var(--color-border);
+  background-color: var(--color-champagne);
 }
 
 .heading {
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.05;
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+  line-height: 1.07;
   font-weight: 400;
   color: var(--color-charcoal);
-  margin-bottom: var(--space-4);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-3);
 }
 
 .heading em {
@@ -58,208 +54,395 @@
 
 .headerBody {
   font-family: var(--font-sans);
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
   font-weight: 300;
-  line-height: 1.6;
-  color: var(--color-mist);
-  max-width: 800px;
+  line-height: 1.65;
+  color: var(--color-charcoal-mid);
+  max-width: 620px;
 }
 
-.headerRightWrap {
-  padding-top: var(--space-4);
+/* ── Two-Segment Architectural Frame ────────────────────── */
+.segmentsFrame {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
 
-.headerRight {
-  padding-left: var(--space-4);
-  border-left: 1px solid var(--color-charcoal);
+.segmentsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  align-items: stretch;
 }
 
-.valuesList {
+/* ── Segment Column ─────────────────────────────────────── */
+.segment {
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-ivory);
+  padding: clamp(2rem, 3.6vw, 3.25rem);
+  transition:
+    background-color 380ms var(--ease-editorial),
+    opacity 320ms var(--ease-gentle),
+    box-shadow 420ms var(--ease-editorial);
+}
+
+/* Top champagne beam on hovered/focused segment */
+.segment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-forest) 0%, var(--color-champagne) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-editorial);
+}
+
+.segmentActive {
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px rgba(201, 169, 110, 0.22);
+}
+
+.segmentActive::before {
+  transform: scaleX(1);
+}
+
+.segmentSubdued {
+  opacity: 0.6;
+}
+
+/* ── Segment Division Header ────────────────────────────── */
+.segmentHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.segmentTopBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* Lucide Icon Vessel */
+.iconVessel {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border-dark);
+  color: var(--color-forest);
+  transition:
+    background-color 380ms var(--ease-editorial),
+    border-color 380ms var(--ease-editorial),
+    color 380ms var(--ease-editorial),
+    transform 420ms var(--ease-editorial);
+}
+
+.segmentIcon {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 1.45;
+  transition:
+    stroke-width 360ms var(--ease-editorial),
+    transform 420ms var(--ease-editorial);
+}
+
+.segmentActive .iconVessel {
+  background-color: var(--color-forest);
+  border-color: var(--color-champagne);
+  color: var(--color-champagne-light);
+  transform: scale(1.04);
+}
+
+.segmentActive .segmentIcon {
+  stroke-width: 1.7;
+  transform: scale(1.03);
+}
+
+.segmentMeta {
+  display: inline-flex;
+  align-items: center;
   gap: 0.625rem;
 }
 
-.valuesList p {
+.segmentIndex {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-mist);
-}
-
-/* ── Grid ────────────────────────────────────────────────── */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  /* acts as internal borders */
-  border: 1px solid var(--color-border);
-}
-
-/* ── Card ────────────────────────────────────────────────── */
-.cardWrap {
-  height: 100%;
-}
-
-.card {
-  display: flex;
-  background-color: var(--color-ivory);
-  /* Matches section background slightly */
-  text-decoration: none;
-  min-height: 280px;
-  height: 100%;
-}
-
-/* ── Card Text Content ───────────────────────────────────── */
-.cardContent {
-  flex: 1;
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-}
-
-.cardTop {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: var(--space-4);
-}
-
-.cardNumber {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: var(--color-mist);
-}
-
-.cardLine {
-  width: 2rem;
-  height: 1px;
-  background-color: var(--color-border);
-}
-
-.cardTitle {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2vw, 1.75rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--color-charcoal);
-  margin-bottom: var(--space-3);
-}
-
-.cardBody {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 300;
-  line-height: 1.5;
-  color: var(--color-mist);
-  flex: 1;
-  margin-bottom: var(--space-4);
-}
-
-.cardLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-charcoal);
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 0.25rem;
-  width: fit-content;
-  transition: gap var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out);
+  letter-spacing: 0.12em;
+  color: var(--color-mist);
+  transition: color 320ms var(--ease-out);
 }
 
-.card:hover .cardLink {
-  gap: 0.75rem;
-  border-color: var(--color-charcoal);
+.segmentActive .segmentIndex {
+  color: var(--color-champagne);
 }
 
-/* ── Card Image ──────────────────────────────────────────── */
-.imageWrap {
-  width: clamp(100px, 12vw, 140px);
-  position: relative;
-  flex-shrink: 0;
-  background-color: var(--color-forest-deep);
-  overflow: hidden;
+.segmentDivider {
+  width: 1.5rem;
+  height: 1px;
+  background-color: var(--color-border-dark);
+  transition:
+    width 380ms var(--ease-editorial),
+    background-color 380ms var(--ease-editorial);
 }
 
-.image {
-  object-fit: cover;
-  filter: grayscale(80%);
-  transition: filter var(--dur-ui) var(--ease-out),
-    transform 0.8s cubic-bezier(0.2, 1, 0.4, 1);
+.segmentActive .segmentDivider {
+  width: 2.25rem;
+  background-color: var(--color-champagne);
 }
 
-.card:hover .image {
-  filter: grayscale(0%);
-  transform: scale(1.05);
-}
-
-/* ── Bottom Bar ──────────────────────────────────────────── */
-.bottomBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
-  margin-top: var(--space-6);
-}
-
-.bottomTextLeft {
+.segmentCount {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: var(--color-mist);
 }
 
-.bottomTextRight {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+/* Title & Description */
+.segmentTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+  margin-bottom: 0.75rem;
+  transition: color 320ms var(--ease-editorial);
+}
+
+.segmentActive .segmentTitle {
+  color: var(--color-forest);
+}
+
+.segmentDesc {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: clamp(0.9375rem, 1.1vw, 1rem);
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--color-charcoal-mid);
+  max-width: 44ch;
+}
+
+/* ── Always-Visible Services List ───────────────────────── */
+.servicesList {
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.25rem;
+  transition: border-color 360ms var(--ease-editorial);
+}
+
+.segmentActive .servicesList {
+  border-top-color: rgba(201, 169, 110, 0.45);
+}
+
+.serviceItem {
+  border-bottom: 1px solid var(--color-border);
+  transition:
+    transform 320ms var(--ease-editorial),
+    border-color 300ms var(--ease-out);
+  transition-delay: calc(var(--stagger-index, 0) * 45ms);
+}
+
+.serviceItem:last-child {
+  border-bottom-color: transparent;
+}
+
+.segmentActive .serviceItem {
+  transition-delay: calc(var(--stagger-index, 0) * 60ms);
+}
+
+/* Service Link Row */
+.serviceLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0.5rem;
   color: var(--color-charcoal);
   text-decoration: none;
-  transition: gap var(--dur-micro) var(--ease-out);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 260ms var(--ease-out),
+    padding-inline 280ms var(--ease-editorial),
+    color 260ms var(--ease-out);
 }
 
-.bottomTextRight:hover {
-  gap: 0.75rem;
+.serviceLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background-color: var(--color-champagne);
+  transform: translateY(-50%);
+  transition: height 280ms var(--ease-editorial);
 }
 
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 1200px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+.serviceLink:hover,
+.serviceLink:focus-visible {
+  background-color: var(--color-ivory);
+  padding-inline: 0.85rem;
+  color: var(--color-forest);
+}
+
+.serviceLink:hover::before,
+.serviceLink:focus-visible::before {
+  height: 55%;
+}
+
+.serviceLink:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: -2px;
+}
+
+.serviceLinkLeft {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.serviceIndex {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-mist);
+  flex-shrink: 0;
+  transition: color 240ms var(--ease-out);
+}
+
+.serviceLink:hover .serviceIndex,
+.serviceLink:focus-visible .serviceIndex {
+  color: var(--color-champagne);
+}
+
+.serviceName {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.08vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: inherit;
+}
+
+.serviceArrowWrap {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-mist);
+  border: 1px solid transparent;
+  transition:
+    color 280ms var(--ease-out),
+    border-color 320ms var(--ease-editorial),
+    background-color 260ms var(--ease-out),
+    transform 300ms var(--ease-editorial);
+}
+
+.segmentActive .serviceIndex {
+  color: var(--color-champagne);
+  transition: color 300ms var(--ease-editorial) calc(var(--stagger-index, 0) * 65ms);
+}
+
+.segmentActive .serviceArrowWrap {
+  color: var(--color-forest);
+  border-color: rgba(201, 169, 110, 0.35);
+  transition:
+    color 280ms var(--ease-editorial) calc(var(--stagger-index, 0) * 65ms),
+    border-color 320ms var(--ease-editorial) calc(var(--stagger-index, 0) * 65ms),
+    background-color 260ms var(--ease-out),
+    transform 300ms var(--ease-editorial);
+}
+
+.serviceArrow {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.serviceLink:hover .serviceArrowWrap,
+.serviceLink:focus-visible .serviceArrowWrap {
+  color: var(--color-forest);
+  background-color: var(--color-cream);
+  border-color: var(--color-border-dark);
+  transform: translate(2px, -2px);
+}
+
+/* ── Tablet Adaptation ──────────────────────────────────── */
+@media (max-width: 1024px) {
+  .segment {
+    padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  }
+
+  .segmentTitle {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  .segmentDesc {
+    font-size: 0.9375rem;
   }
 }
 
-@media (max-width: 768px) {
+/* ── Mobile Stack ───────────────────────────────────────── */
+@media (max-width: 720px) {
   .header {
+    margin-bottom: var(--space-5);
+  }
+
+  .segmentsGrid {
     grid-template-columns: 1fr;
   }
 
-  .headerRightWrap {
-    display: none;
-    /* hide the vertical text list on mobile */
+  .segment {
+    padding: 1.75rem 1.35rem;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .segmentSubdued {
+    opacity: 0.85;
   }
 
-  .bottomBar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
+  .serviceLink {
+    padding: 0.9rem 0.35rem;
+  }
+}
+
+/* ── Reduced Motion Support ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .segment,
+  .segment::before,
+  .iconVessel,
+  .segmentIcon,
+  .segmentDivider,
+  .servicesList,
+  .serviceItem,
+  .serviceLink,
+  .serviceLink::before,
+  .serviceArrowWrap {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .segmentActive .iconVessel,
+  .segmentActive .segmentIcon,
+  .serviceLink:hover .serviceArrowWrap {
+    transform: none !important;
   }
 }

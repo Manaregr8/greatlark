@@ -5,7 +5,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .item {
@@ -48,17 +48,18 @@
 }
 
 /* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 
-  .item:nth-child(2) {
+  .item {
     border-right: none;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.12);
   }
 
-  .item:nth-child(3) {
-    border-top: 1px solid rgba(201, 169, 110, 0.12);
+  .item:last-child {
+    border-bottom: none;
   }
 }
 

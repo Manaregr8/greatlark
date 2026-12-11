@@ -119,9 +119,8 @@ export function ValueProps() {
               </div>
 
               <div className={styles.cardStat}>
-                <p className={styles.statCaption}>Assets Under Management</p>
-                <p className={`${styles.statValue} ${styles.statValueBold}`}>₹150Cr+</p>
-                <p className={styles.statNote}>Compounding across 12 asset classes.</p>
+                <p className={styles.statValue}>12+</p>
+                <p className={styles.statNote}>Compounding across diversified asset classes.</p>
               </div>
             </div>
           </Reveal>
@@ -178,7 +177,6 @@ export function ValueProps() {
               <div className={styles.barChartWrap}>
                 <div className={styles.barChartTop}>
                   <span className={styles.chartLabel}>Debt Portfolio</span>
-                  <span className={styles.barValue}>₹150Cr+</span>
                   <span className={`${styles.growthBadge} ${card3In ? styles.badgePop : ''}`}>
                     10% CAGR
                   </span>

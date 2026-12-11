@@ -35,34 +35,20 @@
 
 /* Logo */
 .logo {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
   flex-shrink: 0;
-  gap: 0.125rem;
   transition: opacity var(--dur-micro) var(--ease-out);
 }
 
 .logo:hover { opacity: 0.85; }
 
-.logoMain {
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--color-cream);
-  line-height: 1;
-}
-
-.logoSub {
-  font-family: var(--font-sans);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.5);
-  line-height: 1;
+.logoImage {
+  height: clamp(2rem, 3vw, 2.5rem);
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 /* Desktop Links */

@@ -23,10 +23,16 @@ export const siteConfig = {
   },
 };
 
-export const stats = [
+export interface StatItem {
+  value: number;
+  suffix: string;
+  label: string;
+  prefix?: string;
+}
+
+export const stats: StatItem[] = [
   { value: 150, suffix: '+', label: 'Active Clients' },
   { value: 20, suffix: '+', label: 'Financial Partners' },
-  { value: 150, suffix: 'Cr+', label: 'Assets Under Management', prefix: '₹' },
   { value: 5, suffix: '', label: 'Awards Won' },
 ];
 
@@ -246,6 +252,189 @@ export const services = [
         { label: 'Research Coverage', text: 'In-house equity research and third-party analyst reports for informed decisions.' },
       ],
     },
+  },
+  {
+    id: 'equity-stock-trading',
+    number: '13',
+    title: 'Equity & Stock Trading',
+    body: 'Direct execution across listed Indian and global equities backed by disciplined research and market intelligence.',
+    href: '/services/equity-stock-trading',
+    imageSrc: '/insight-markets.jpg',
+    detail: {
+      tagline: 'Disciplined market access with research-backed conviction.',
+      description: 'Our Equity & Stock Trading desk connects investors directly to NSE and BSE cash and derivatives markets through institutional-grade execution tools and timely advisory support. Whether accumulating long-term core compounders or executing tactical strategies, every trade is framed within disciplined risk management and portfolio context.',
+      highlights: [
+        { label: 'Seamless Execution', text: 'Fast, dependable order routing across cash equity and derivatives segments.' },
+        { label: 'Research-Led Ideas', text: 'Fundamental screeners, earnings notes, and conviction lists from our research desk.' },
+        { label: 'Risk Discipline', text: 'Structured position sizing, hedging frameworks, and ongoing portfolio monitoring.' },
+        { label: 'Dedicated Desk', text: 'Direct advisor support for active investors and family treasuries.' },
+      ],
+    },
+  },
+  {
+    id: 'demat-services',
+    number: '14',
+    title: 'Demat Services',
+    body: 'Seamless paperless onboarding, secure custody, and consolidated servicing for your dematerialised holdings.',
+    href: '/services/demat-services',
+    imageSrc: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=600&h=800',
+    detail: {
+      tagline: 'Effortless custody built for modern investors.',
+      description: 'Open and manage your Demat and trading accounts with a guided, transparent onboarding experience designed in partnership with leading depository institutions. From smooth dematerialisation of physical holdings and corporate-action tracking to nomination hygiene and consolidated reporting, we keep your asset foundation cleanly structured.',
+      highlights: [
+        { label: 'Guided Onboarding', text: 'Rapid digital KYC and paperless account activation with dedicated assistance.' },
+        { label: 'Secure Custody', text: 'Regulated depository infrastructure with real-time holding visibility and alerts.' },
+        { label: 'Portfolio Consolidation', text: 'Unify equities, bonds, ETFs, and sovereign securities under one clear view.' },
+        { label: 'Corporate Actions', text: 'Timely tracking of dividends, splits, buybacks, rights issues, and pledges.' },
+      ],
+    },
+  },
+  {
+    id: 'algo-trading',
+    number: '15',
+    title: 'Algo Trading',
+    body: 'Rule-based systematic strategies powered by quantitative execution, backtesting discipline, and automated risk controls.',
+    href: '/services/algo-trading',
+    imageSrc: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=600&h=800',
+    detail: {
+      tagline: 'Emotion-free execution guided by quantitative discipline.',
+      description: 'Our Algo Trading division brings rule-based precision to active market participation. By replacing discretionary hesitation with pre-tested execution logic, pre-defined drawdown limits, and automated position management, systematic strategies operate cleanly across changing volatility regimes.',
+      highlights: [
+        { label: 'Systematic Rules', text: 'Objective entry, exit, and rebalancing criteria grounded in historical data.' },
+        { label: 'Automated Risk Guardrails', text: 'Built-in stop thresholds, exposure caps, and slippage-conscious order slicing.' },
+        { label: 'Strategy Diversification', text: 'Non-directional and momentum models engineered to complement core equity.' },
+        { label: 'Transparent Analytics', text: 'Detailed strategy performance metrics, drawdowns, and execution logs.' },
+      ],
+    },
+  },
+  {
+    id: 'investor-education',
+    number: '16',
+    title: 'Investor Education',
+    body: 'Structured market literacy, balance-sheet analysis workshops, and practical research frameworks for confident decisions.',
+    href: '/services/investor-education',
+    imageSrc: '/insight-learning.jpg',
+    detail: {
+      tagline: 'Clarity over noise. Conviction grounded in understanding.',
+      description: 'Financial confidence begins with clear thinking. Our Investor Education programmes equip students, professionals, and next-generation family members with practical tools — from reading financial statements and understanding macro cycles to building disciplined long-term investment habits.',
+      highlights: [
+        { label: 'First-Principles Finance', text: 'Understand business economics, cash flows, and valuation beyond market headlines.' },
+        { label: 'Live Case Studies', text: 'Hands-on analysis of real listed businesses, annual reports, and sector trends.' },
+        { label: 'Portfolio Foundations', text: 'Practical workshops on SIP discipline, asset allocation, and risk temperament.' },
+        { label: 'Mentored Community', text: 'Interactive sessions led by practitioners and Greatlark research mentors.' },
+      ],
+    },
+  },
+  {
+    id: 'fixed-income-investments',
+    number: '17',
+    title: 'Fixed Income Investments',
+    body: 'Predictable yield and capital stability curated across sovereign bonds, NCDs, corporate deposits, and credit.',
+    href: '/services/fixed-income-investments',
+    imageSrc: 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&q=80&w=600&h=800',
+    detail: {
+      tagline: 'Dependable cash flows engineered to anchor your portfolio.',
+      description: 'Fixed income provides essential ballast, predictable cash flow, and capital preservation alongside growth assets. We evaluate credit quality, duration sensitivity, tax efficiency, and liquidity across Government of India bonds, high-grade NCDs, corporate fixed deposits, and curated secondary debt to build resilient income ladders.',
+      highlights: [
+        { label: 'Sovereign & AAA Access', text: 'Curated Government securities, PSU bonds, and high-grade corporate issues.' },
+        { label: 'Yield Enhancement', text: 'Access to vetted NCDs, corporate FDs, and discounted secondary bond opportunities.' },
+        { label: 'Duration Matching', text: 'Cash-flow laddering calibrated around liquidity milestones and treasury needs.' },
+        { label: 'Credit Due Diligence', text: 'Rigorous screening of issuer balance sheets, ratings, and covenant structures.' },
+      ],
+    },
+  },
+  {
+    id: 'investment-solutions',
+    number: '18',
+    title: 'Investment Solutions',
+    body: 'Integrated multi-asset strategies uniting equities, fixed income, precious metals, and real assets around your goals.',
+    href: '/services/investment-solutions',
+    imageSrc: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=600&h=800',
+    detail: {
+      tagline: 'Cohesive asset architecture aligned to every stage of wealth.',
+      description: 'Greatlark Investment Solutions brings together complementary asset classes — mutual funds, direct equities, structured credit, precious metals, real estate advisory, and risk protection — inside one unified roadmap. Every allocation is thoughtfully calibrated to your liquidity horizon, tax bracket, and family objectives.',
+      highlights: [
+        { label: 'Goal-Aligned Roadmaps', text: 'Dedicated portfolios structured for retirement, liquidity reserves, and wealth creation.' },
+        { label: 'Multi-Asset Balance', text: 'Thoughtful blending of equity growth, fixed-income stability, and inflation hedges.' },
+        { label: 'Consolidated Reporting', text: 'Unified visibility across holdings, asset weights, and after-tax performance.' },
+        { label: 'Periodic Rebalancing', text: 'Disciplined reviews that keep risk aligned as markets and life goals evolve.' },
+      ],
+    },
+  },
+];
+
+export interface SegmentServiceLink {
+  id: string;
+  title: string;
+  href: string;
+}
+
+export interface ServiceSegment {
+  id: 'capital-markets' | 'wealth-management';
+  number: string;
+  title: string;
+  description: string;
+  services: SegmentServiceLink[];
+}
+
+export const serviceSegments: ServiceSegment[] = [
+  {
+    id: 'capital-markets',
+    number: '01',
+    title: 'Capital Markets',
+    description:
+      'Access to financial markets through technology, trading and investment opportunities.',
+    services: [
+      {
+        id: 'equity-stock-trading',
+        title: 'Equity & Stock Trading',
+        href: '/services/equity-stock-trading',
+      },
+      {
+        id: 'demat-services',
+        title: 'Demat Services',
+        href: '/services/demat-services',
+      },
+      {
+        id: 'algo-trading',
+        title: 'Algo Trading',
+        href: '/services/algo-trading',
+      },
+      {
+        id: 'investor-education',
+        title: 'Investor Education',
+        href: '/services/investor-education',
+      },
+    ],
+  },
+  {
+    id: 'wealth-management',
+    number: '02',
+    title: 'Wealth Management',
+    description:
+      'Thoughtful investment solutions and wealth strategies designed around long-term financial goals.',
+    services: [
+      {
+        id: 'fixed-income-investments',
+        title: 'Fixed Income Investments',
+        href: '/services/fixed-income-investments',
+      },
+      {
+        id: 'portfolio-management',
+        title: 'Portfolio Management Services (PMS)',
+        href: '/services/portfolio-management',
+      },
+      {
+        id: 'aif',
+        title: 'Alternative Investment Funds (AIF)',
+        href: '/services/aif',
+      },
+      {
+        id: 'investment-solutions',
+        title: 'Investment Solutions',
+        href: '/services/investment-solutions',
+      },
+    ],
   },
 ];
 
